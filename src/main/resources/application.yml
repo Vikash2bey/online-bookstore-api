@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  payments:
+    attempt-timeout: ${PAYMENT_ATTEMPT_TIMEOUT:PT5M}
+    reconciliation-check-interval: ${PAYMENT_RECONCILIATION_CHECK_INTERVAL:PT1M}
+  orders:
+    reservation-duration: ${ORDER_RESERVATION_DURATION:PT15M}
+    expiration-check-interval: ${ORDER_EXPIRATION_CHECK_INTERVAL:PT1M}
+  security:
+    jwt:
+      secret: ${JWT_SECRET_KEY}
+      expiration-ms: 3600000 # 1 hour in milliseconds
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
+  sql:
+    init:
+      mode: never
+  h2:
+    console:
+      enabled: false
